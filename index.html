@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Estrés y Bienestar - Centro Integrativo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ea;
+            color: #4a3b32;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #dcc0aa;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            color: #8b5a2b;
+        }
+        .intro-text {
+            text-align: center;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #faf7f5;
+            border-radius: 8px;
+            border-left: 5px solid #cfaa88;
+        }
+        .question h3 {
+            margin-top: 0;
+            font-size: 1.1em;
+            text-align: left;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button.primary-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        button.primary-btn:hover {
+            background-color: #6d4621;
+        }
+        
+        /* Estilos para Resultados */
+        #result {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #ccc;
+            background-color: #fff;
+        }
+        .score-display {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #8b5a2b;
+            margin-bottom: 10px;
+        }
+        .recommendation {
+            text-align: left;
+            margin-top: 20px;
+            background: #fff8f0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .highlight {
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        /* Estilos del Cupón Especial */
+        .coupon-container {
+            border: 2px dashed #8b5a2b;
+            background-color: #fffdf5;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            position: relative;
+        }
+        .coupon-code {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #d35400;
+            background: #eee;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        /* Botón de WhatsApp */
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        /* Estilos Historial */
+        #history-section {
+            margin-top: 50px;
+            border-top: 2px dashed #dcc0aa;
+            padding-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f4f1ea;
+            color: #8b5a2b;
+        }
+        .delete-btn {
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Test de Perfil: Estrés y Bienestar Natural</h1>
+    <p class="intro-text">Responde honestamente para evaluar tu nivel de carga mental y descubrir tu aliado natural.</p>
+
+    <form id="stressTest">
+        <div class="question">
+            <h3>1. ¿Cómo describirías tu nivel de energía al despertar por la mañana?</h3>
+            <div class="options">
+                <label><input type="radio" name="q1" value="0"> Fresco, descansado y listo.</label>
+                <label><input type="radio" name="q1" value="5"> Un poco lento, mejoro con café.</label>
+                <label><input type="radio" name="q1" value="10"> Agotado, niebla mental.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>2. Ante presión inesperada, ¿cuál es tu reacción física?</h3>
+            <div class="options">
+                <label><input type="radio" name="q2" value="0"> Mantengo la calma.</label>
+                <label><input type="radio" name="q2" value="5"> Tensión muscular.</label>
+                <label><input type="radio" name="q2" value="10"> Taquicardia o bloqueo.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>3. ¿Con qué frecuencia tu mente "no para" (rumiación)?</h3>
+            <div class="options">
+                <label><input type="radio" name="q3" value="0"> Rara vez.</label>
+                <label><input type="radio" name="q3" value="5"> A veces, por las noches.</label>
+                <label><input type="radio" name="q3" value="10"> Casi siempre, ruido constante.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>4. ¿Problemas digestivos relacionados con emociones?</h3>
+            <div class="options">
+                <label><input type="radio" name="q4" value="0"> No, digestión buena.</label>
+                <label><input type="radio" name="q4" value="5"> Ocasionalmente.</label>
+                <label><input type="radio" name="q4" value="10"> Frecuentemente (inflamación).</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>5. ¿Consumes azúcar/procesados por ansiedad?</h3>
+            <div class="options">
+                <label><input type="radio" name="q5" value="0"> No, prefiero agua/frutas.</label>
+                <label><input type="radio" name="q5" value="5"> A veces como "premio".</label>
+                <label><input type="radio" name="q5" value="10"> Sí, antojos incontrolables.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>6. ¿Capacidad de concentración actual?</h3>
+            <div class="options">
+                <label><input type="radio" name="q6" value="0"> Alta (Deep Work).</label>
+                <label><input type="radio" name="q6" value="5"> Media (distracciones leves).</label>
+                <label><input type="radio" name="q6" value="10"> Baja (Multitasking ansioso).</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>7. ¿Experiencia previa con meditación?</h3>
+            <div class="options">
+                <label><input type="radio" name="q7" value="0"> Sí, es rutina.</label>
+                <label><input type="radio" name="q7" value="5"> Lo intenté, me frustré.</label>
+                <label><input type="radio" name="q7" value="10"> No, no es para mí.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>8. ¿Irritabilidad o cambios de humor?</h3>
+            <div class="options">
+                <label><input type="radio" name="q8" value="0"> Casi nunca.</label>
+                <label><input type="radio" name="q8" value="5"> A veces (hambre/sueño).</label>
+                <label><input type="radio" name="q8" value="10"> Frecuentemente.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>9. ¿Cómo terminas tu jornada laboral?</h3>
+            <div class="options">
+                <label><input type="radio" name="q9" value="0"> Satisfecho.</label>
+                <label><input type="radio" name="q9" value="5"> Cansado, pero bien.</label>
+                <label><input type="radio" name="q9" value="10"> Drenado totalmente.</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>10. ¿Dispuesto a sustituir bebidas por Cacao/Tascalate?</h3>
+            <div class="options">
+                <label><input type="radio" name="q10" value="0"> Sí, me encanta.</label>
+                <label><input type="radio" name="q10" value="5"> Tal vez.</label>
+                <label><input type="radio" name="q10" value="10"> No estoy seguro.</label>
+            </div>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="calcularResultados()">Obtener Diagnóstico y Regalo</button>
+    </form>
+
+    <div id="result">
+        </div>
+
+    <div id="history-section">
+        <h2>Historial Personal</h2>
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Nivel</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', mostrarHistorial);
+
+    function calcularResultados() {
+        const form = document.getElementById('stressTest');
+        const formData = new FormData(form);
+        let totalScore = 0;
+        let answeredQuestions = 0;
+
+        for (let value of formData.values()) {
+            totalScore += parseInt(value);
+            answeredQuestions++;
+        }
+
+        if (answeredQuestions < 10) {
+            alert("Por favor, responde todas las preguntas.");
+            return;
+        }
+
+        const porcentaje = totalScore; 
+        const resultDiv = document.getElementById('result');
+        let title, color, message, recomendacion, categoriaTexto;
+        
+        // Variables para la lógica especial de < 40 puntos
+        let mostrarCupon = false;
+        let whatsappMessage = "";
+
+        // LÓGICA DE DIAGNÓSTICO
+        if (porcentaje <= 30) {
+            categoriaTexto = "Bajo (Equilibrio)";
+            title = "Nivel de Estrés: BAJO";
+            color = "#2ecc71";
+            message = "¡Felicidades! Tienes un buen manejo de tus emociones.";
+            recomendacion = `<p>Tu sistema nervioso está regulado. Eres el candidato ideal para <strong>profundizar</strong> en tu bienestar.</p>`;
+        } else if (porcentaje <= 60) {
+            categoriaTexto = "Moderado (Alerta)";
+            title = "Nivel de Estrés: MODERADO";
+            color = "#f39c12";
+            message = "Hay picos de cortisol que empiezan a afectar tu enfoque.";
+            recomendacion = `<p>Es momento de intervenir antes de que el estrés se vuelva crónico. El <strong>Cacao Puro</strong> te ayudará a relajarte sin dormirte.</p>`;
+        } else {
+            categoriaTexto = "Alto (Sobrecarga)";
+            title = "Nivel de Estrés: ALTO";
+            color = "#c0392b";
+            message = "Tu sistema está en modo 'lucha o huida' constante.";
+            recomendacion = `<p>Necesitas herramientas urgentes para bajar el cortisol. Recomendamos micro-meditaciones y consumo de Cacao.</p>`;
+        }
+
+        // LÓGICA ESPECIAL PARA MENORES DE 40 PUNTOS
+        let contenidoCupon = "";
+        if (porcentaje < 40) {
+            mostrarCupon = true;
+            contenidoCupon = `
+                <div class="coupon-container">
+                    <h3>🎁 ¡Sorpresa del Centro Integrativo para el Bienestar!</h3>
+                    <p>Al tener un nivel de estrés manejable (menor a 40), queremos premiar tu equilibrio y acompañarte a mantenerlo.</p>
+                    <p>Usa este cupón para adquirir nuestros productos naturales (Tascalate, Cacao) o sesiones de meditación:</p>
+                    <div class="coupon-code">BIENESTAR-ZEN-2024</div>
+                    <p><small>*Muestra este código o envíalo por WhatsApp para redimir tu sorpresa.</small></p>
+                </div>
+            `;
+            whatsappMessage = `Hola, acabo de realizar mi test de estrés y obtuve ${porcentaje} puntos (${categoriaTexto}). ¡El sistema me indicó que gané un cupón sorpresa por mi buen manejo del estrés! Me gustaría redimirlo.`;
+        } else {
+            // Mensaje por defecto para puntajes altos (> 40)
+            whatsappMessage = `Hola, realicé el test de estrés y obtuve ${porcentaje} puntos (${categoriaTexto}). Me gustaría recibir información sobre las meditaciones y el cacao para ayudarme a bajar mis niveles de estrés.`;
+        }
+
+        // Crear el enlace de WhatsApp
+        // Formato internacional para México: 52 + 5632767625
+        const numeroWhatsApp = "525632767625"; 
+        const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(whatsappMessage)}`;
+
+        // Renderizar Resultado Final
+        resultDiv.style.display = 'block';
+        resultDiv.style.borderColor = color;
+        
+        resultDiv.innerHTML = `
+            <div class="score-display" style="color: ${color}">${porcentaje}% de Carga de Estrés</div>
+            <h2 style="color: ${color}">${title}</h2>
+            <p><strong>Diagnóstico:</strong> ${message}</p>
+            <div class="recommendation">
+                ${recomendacion}
+                ${contenidoCupon}
+            </div>
+            
+            <a href="${linkWhatsApp}" target="_blank" class="whatsapp-btn">
+                Enviar Resultado y ${mostrarCupon ? 'Reclamar Premio' : 'Pedir Ayuda'} por WhatsApp 
+            </a>
+            <p><small>Al dar clic, se abrirá tu WhatsApp con el mensaje listo para enviar al 5632767625.</small></p>
+        `;
+
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+        guardarEnLocalStorage(porcentaje, categoriaTexto);
+    }
+
+    // Funciones de Historial (igual que antes)
+    function guardarEnLocalStorage(score, categoria) {
+        const nuevoRegistro = {
+            fecha: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString(),
+            score: score,
+            categoria: categoria
+        };
+        let historial = JSON.parse(localStorage.getItem('testEstresHistorial')) || [];
+        historial.unshift(nuevoRegistro);
+        localStorage.setItem('testEstresHistorial', JSON.stringify(historial));
+        mostrarHistorial();
+    }
+
+    function mostrarHistorial() {
+        const historial = JSON.parse(localStorage.getItem('testEstresHistorial')) || [];
+        const tbody = document.querySelector('#history-table tbody');
+        tbody.innerHTML = '';
+        if (historial.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">Sin registros previos.</td></tr>';
+            return;
+        }
+        historial.forEach((registro, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${registro.fecha}</td>
+                <td>${registro.score}% (${registro.categoria})</td>
+                <td><button class="delete-btn" onclick="borrarRegistro(${index})">X</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function borrarRegistro(index) {
+        let historial = JSON.parse(localStorage.getItem('testEstresHistorial')) || [];
+        historial.splice(index, 1);
+        localStorage.setItem('testEstresHistorial', JSON.stringify(historial));
+        mostrarHistorial();
+    }
+</script>
+
+</body>
+</html>
